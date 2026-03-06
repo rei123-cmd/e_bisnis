@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RenovMatch.id - Pilih Kontraktor Tepat, Tanpa Ribet</title>
+    <meta name="description" content="Platform lead generation terpercaya untuk jasa renovasi rumah. Dapatkan kontraktor terverifikasi & kompetitif di Tangerang & sekitarnya.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        secondary: {
+                            50: '#f0fdf4',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                        },
+                        accent: {
+                            orange: '#f97316',
+                            yellow: '#fbbf24',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(249, 115, 22, 0.05) 0%, transparent 50%);
+        }
+        
+        .step-connector {
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6 0%, #22c55e 100%);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .step-connector {
+                display: none;
+            }
+        }
+        
+        .input-focus-ring:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            opacity: 0.4;
+            animation: move 10s infinite alternate;
+        }
+        
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(20px, -20px) scale(1.1); }
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-body text-gray-800 bg-gray-50 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-600 to-secondary-500 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                        R
+                    </div>
+                    <div>
+                        <span class="font-sans font-bold text-2xl text-gray-900 tracking-tight">RenovMatch</span>
+                        <span class="text-primary-600 font-bold">.id</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#cara-kerja" class="text-gray-700 hover:text-primary-600 font-medium transition">Cara Kerja</a>
+                    <a href="#layanan" class="text-gray-700 hover:text-primary-600 font-medium transition">Layanan</a>
+                    <a href="#mitra" class="text-gray-700 hover:text-primary-600 font-medium transition">Untuk Mitra</a>
+                    <a href="#testimoni" class="text-gray-700 hover:text-primary-600 font-medium transition">Testimoni</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="scrollToForm()" class="hidden md:block bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-full font-semibold transition-all transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        Mulai Renovasi
+                    </button>
+                    <button class="md:hidden text-gray-700" onclick="toggleMobileMenu()">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#cara-kerja" class="block px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">Cara Kerja</a>
+                <a href="#layanan" class="block px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">Layanan</a>
+                <a href="#mitra" class="block px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">Untuk Mitra</a>
+                <button onclick="scrollToForm()" class="w-full mt-4 bg-primary-600 text-white px-6 py-3 rounded-full font-semibold">
+                    Mulai Renovasi
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden hero-pattern">
+        <!-- Background Blobs -->
+        <div class="blob bg-primary-400 w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="blob bg-secondary-400 w-80 h-80 rounded-full bottom-0 right-0 translate-x-1/3 translate-y-1/3 animation-delay-2000"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 animate-fade-in">
+                    <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur px-4 py-2 rounded-full border border-primary-100 shadow-sm">
+                        <span class="flex h-2 w-2 rounded-full bg-secondary-500 animate-pulse"></span>
+                        <span class="text-sm font-semibold text-primary-700">50+ Kontraktor Terverifikasi di Tangerang</span>
+                    </div>
+                    
+                    <h1 class="font-sans font-extrabold text-5xl lg:text-7xl leading-tight text-gray-900">
+                        Pilih Kontraktor <br>
+                        <span class="gradient-text">Tepat & Terpercaya</span><br>
+                        Tanpa Ribet
+                    </h1>
+                    
+                    <p class="text-xl text-gray-600 max-w-lg leading-relaxed">
+                        Jangan biarkan renovasi rumah menjadi mimpi buruk. Kami menghubungkan Anda dengan kontraktor terverifikasi, berpengalaman, dan kompetitif di wilayah Anda.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToForm()" class="group bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 shadow-xl hover:shadow-2xl flex items-center justify-center gap-2">
+                            Dapatkan Penawaran Gratis
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button onclick="document.getElementById('video-modal').classList.remove('hidden')" class="group bg-white hover:bg-gray-50 text-gray-900 px-8 py-4 rounded-full font-bold text-lg border-2 border-gray-200 transition-all flex items-center justify-center gap-2">
+                            <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center group-hover:bg-primary-200 transition">
+                                <i data-lucide="play" class="w-5 h-5 text-primary-600 ml-1"></i>
+                            </div>
+                            Lihat Cara Kerja
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 pt-4">
+                        <div class="flex -space-x-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-primary-100 flex items-center justify-center text-xs font-bold text-primary-700">+2k</div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1 text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <span class="text-gray-900 font-bold ml-1">4.9/5</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Dari 2,000+ renovasi berhasil</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative lg:h-[600px] flex items-center justify-center">
+                    <!-- Main Image -->
+                    <div class="relative z-10 animate-float">
+                        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&h=600&fit=crop" 
+                             alt="Renovasi Profesional" 
+                             class="rounded-3xl shadow-2xl w-full max-w-lg object-cover h-[400px] lg:h-[500px]">
+                        
+                        <!-- Floating Card 1 -->
+                        <div class="absolute -left-8 top-1/4 bg-white p-4 rounded-2xl shadow-xl animate-pulse-slow">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i data-lucide="shield-check" class="w-6 h-6 text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-900">Terverifikasi</p>
+                                    <p class="text-sm text-gray-600">Background checked</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Card 2 -->
+                        <div class="absolute -right-4 bottom-1/4 bg-white p-4 rounded-2xl shadow-xl animate-pulse-slow" style="animation-delay: 1s;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-900">Hemat 30%</p>
+                                    <p class="text-sm text-gray-600">Bandngkan harga</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative Elements -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary-200/30 to-secondary-200/30 rounded-full blur-3xl -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-2">
+                    <p class="text-4xl font-bold text-primary-600 counter" data-target="50">0</p>
+                    <p class="text-gray-600 font-medium">Kontraktor Aktif</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-4xl font-bold text-primary-600 counter" data-target="2000">0</p>
+                    <p class="text-gray-600 font-medium">Proyek Selesai</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-4xl font-bold text-primary-600 counter" data-target="98">0</p>
+                    <p class="text-gray-600 font-medium">% Kepuasan Klien</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-4xl font-bold text-primary-600 counter" data-target="24">0</p>
+                    <p class="text-gray-600 font-medium">Jam Response Time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-sans font-bold text-3xl md:text-4xl text-gray-900 mb-4">Mengapa Renovasi Rumah Sering Menjadi <span class="text-red-500">Mimpi Buruk?</span></h2>
+                <p class="text-gray-600 text-lg">Kami mengerti frustrasi Anda. Itulah mengapa RenovMatch hadir untuk mengubah pengalaman tersebut.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Pain Point 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="search-x" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-3">Sulit Mencari Kontraktor</h3>
+                    <p class="text-gray-600 mb-4">Cari di Google, yang muncul perusahaan besar dengan harga mahal atau website tidak terurus. Referensi teman terbatas.</p>
+                    <div class="flex items-center gap-2 text-secondary-600 font-semibold">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        <span>Solusi: Kurasi kontraktor terverifikasi</span>
+                    </div>
+                </div>
+                
+                <!-- Pain Point 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="alert-triangle" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-3">Takut Ditipu & Kualitas Buruk</h3>
+                    <p class="text-gray-600 mb-4">Banyak kasus kontraktor kabur di tengah proyek, hasil tidak sesuai janji, atau biaya membengkak tanpa kontrol.</p>
+                    <div class="flex items-center gap-2 text-secondary-600 font-semibold">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        <span>Solusi: Rating transparan & kontrak aman</span>
+                    </div>
+                </div>
+                
+                <!-- Pain Point 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="dollar-sign" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-3">Tidak Ada Banding Harga</h3>
+                    <p class="text-gray-600 mb-4">Sulit membandingkan penawaran apple-to-apple. Tidak tahu harga pasaran sehingga rentan overbudget.</p>
+                    <div class="flex items-center gap-2 text-secondary-600 font-semibold">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        <span>Solusi: Kompetisi 3 kontraktor terbaik</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="cara-kerja" class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-gray-50 to-white -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary-600 font-semibold tracking-wider uppercase text-sm">Proses Sederhana</span>
+                <h2 class="font-sans font-bold text-3xl md:text-4xl text-gray-900 mt-2 mb-4">4 Langkah Menuju Renovasi Impian</h2>
+                <p class="text-gray-600 text-lg">Dari konsultasi hingga selesai, kami memastikan setiap langkah transparan dan tanpa ribet.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8 relative">
+                <!-- Step 1 -->
+                <div class="relative text-center group">
+                    <div class="w-20 h-20 mx-auto bg-primary-600 rounded-2xl flex items-center justify-center text-white text-3xl font-bold shadow-lg mb-6 transform group-hover:scale-110 transition-transform relative z-10">
+                        <i data-lucide="file-text" class="w-8 h-8"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-accent-orange rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                    </div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">Isi Formulir</h3>
+                    <p class="text-gray-600 text-sm">Ceritakan kebutuhan renovasi Anda: lokasi, budget, luas, dan jenis pekerjaan.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="relative text-center group">
+                    <div class="step-connector hidden md:block"></div>
+                    <div class="w-20 h-20 mx-auto bg-white border-2 border-primary-600 rounded-2xl flex items-center justify-center text-primary-600 text-3xl font-bold shadow-lg mb-6 transform group-hover:scale-110 transition-transform relative z-10">
+                        <i data-lucide="users" class="w-8 h-8"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-accent-orange rounded-full flex items-center justify-center text-sm font-bold text-white">2</div>
+                    </div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">Matching</h3>
+                    <p class="text-gray-600 text-sm">Sistem kami mencocokkan dengan 3 kontraktor terbaik di area Anda.</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="relative text-center group">
+                    <div class="step-connector hidden md:block"></div>
+                    <div class="w-20 h-20 mx-auto bg-white border-2 border-primary-600 rounded-2xl flex items-center justify-center text-primary-600 text-3xl font-bold shadow-lg mb-6 transform group-hover:scale-110 transition-transform relative z-10">
+                        <i data-lucide="message-square" class="w-8 h-8"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-accent-orange rounded-full flex items-center justify-center text-sm font-bold text-white">3</div>
+                    </div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">Bandingkan</h3>
+                    <p class="text-gray-600 text-sm">Terima penawaran detail, konsultasi gratis, dan bandingkan portfolio.</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="relative text-center group">
+                    <div class="step-connector hidden md:block"></div>
+                    <div class="w-20 h-20 mx-auto bg-secondary-500 rounded-2xl flex items-center justify-center text-white text-3xl font-bold shadow-lg mb-6 transform group-hover:scale-110 transition-transform relative z-10">
+                        <i data-lucide="home" class="w-8 h-8"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-accent-orange rounded-full flex items-center justify-center text-sm font-bold">4</div>
+                    </div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">Renovasi!</h3>
+                    <p class="text-gray-600 text-sm">Pilih kontraktor, mulai pengerjaan, dan pantau progress via dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Capture Form Section -->
+    <section id="form-section" class="py-20 bg-primary-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white space-y-6">
+                    <h2 class="font-sans font-bold text-4xl md:text-5xl leading-tight">
+                        Dapatkan Penawaran <span class="text-secondary-400">Gratis</span> dari Kontraktor Terbaik
+                    </h2>
+                    <p class="text-xl text-primary-100">
+                        Isi formulir ini dan dapatkan respons dalam 24 jam. Tanpa biaya, tanpa kewajiban.
+                    </p>
+                    
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-secondary-500 flex items-center justify-center">
+                                <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span>3 Penawaran dari kontraktor terverifikasi</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-secondary-500 flex items-center justify-center">
+                                <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span>Konsultasi & survey gratis di lokasi</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-secondary-500 flex items-center justify-center">
+                                <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span>Garansi pekerjaan & pendampingan proyek</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-6 flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full border-2 border-white" alt="Founder">
+                        <div>
+                            <p class="font-semibold">Filbert Rei</p>
+                            <p class="text-primary-200 text-sm">Founder RenovMatch.id</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form -->
+                <div class="bg-white rounded-3xl p-8 shadow-2xl">
+                    <form id="leadForm" class="space-y-6" onsubmit="handleSubmit(event)">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Lengkap</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition input-focus-ring" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor WhatsApp</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition input-focus-ring" placeholder="0812xxxxxxx">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Lokasi Proyek</label>
+                            <select required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition input-focus-ring">
+                                <option value="">Pilih Kota/Kecamatan</option>
+                                <option value="tangerang-selatan">Tangerang Selatan</option>
+                                <option value="tangerang-kota">Tangerang Kota</option>
+                                <option value="serpong">Serpong</option>
+                                <option value="alam-sutera">Alam Sutera</option>
+                                <option value="bsd">BSD City</option>
+                                <option value="gading-serpong">Gading Serpong</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Jenis Renovasi</label>
+                                <select required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition input-focus-ring">
+                                    <option value="">Pilih Jenis</option>
+                                    <option value="total">Renovasi Total</option>
+                                    <option value="kamar-mandi">Kamar Mandi</option>
+                                    <option value="dapur">Dapur</option>
+                                    <option value="atap">Atap/Baja Ringan</option>
+                                    <option value="interior">Interior/Desain</option>
+                                    <option value="tambah-lantai">Tambah Lantai</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Estimasi Budget</label>
+                                <select required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition input-focus-ring">
+                                    <option value="">Pilih Range</option>
+                                    <option value="<50">< Rp 50 Juta</option>
+                                    <option value="50-100">Rp 50 - 100 Juta</option>
+                                    <option value="100-300">Rp 100 - 300 Juta</option>
+                                    <option value="300-500">Rp 300 - 500 Juta</option>
+                                    <option value=">500">> Rp 500 Juta</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Detail Kebutuhan (Opsional)</label>
+                            <textarea rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition input-focus-ring" placeholder="Ceritakan detail kebutuhan Anda..."></textarea>
+                        </div>
+                        
+                        <button type="submit" id="submitBtn" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg flex items-center justify-center gap-2">
+                            <span>Kirim Permintaan</span>
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                        
+                        <p class="text-xs text-gray-500 text-center">
+                            Dengan mengirim, Anda menyetujui <a href="#" class="text-primary-600 hover:underline">Syarat & Ketentuan</a> kami. Data Anda aman & tidak akan disebarluaskan.
+                        </p>
+                    </form>
+                    
+                    <!-- Success Message (Hidden by default) -->
+                    <div id="successMessage" class="hidden text-center py-12">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="check-circle" class="w-10 h-10 text-green-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Terima Kasih!</h3>
+                        <p class="text-gray-600 mb-6">Permintaan Anda telah kami terima. Tim kami akan menghubungi Anda dalam 24 jam.</p>
+                        <button onclick="resetForm()" class="text-primary-600 font-semibold hover:underline">Kirim permintaan lain</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="layanan" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-sans font-bold text-3xl md:text-4xl text-gray-900 mb-4">Jenis Renovasi yang Kami Handle</h2>
+                <p class="text-gray-600 text-lg">Dari perbaikan kecil hingga renovasi total, kami punya kontraktor spesialis untuk setiap kebutuhan.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Service Cards -->
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" onclick="selectService('total')">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop" class="w-full h-64 object-cover transition-transform group-hover:scale-110" alt="Renovasi Total">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-1">Renovasi Total</h3>
+                        <p class="text-gray-200 text-sm">Transformasi rumah menyeluruh</p>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" onclick="selectService('kamar-mandi')">
+                    <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&h=400&fit=crop" class="w-full h-64 object-cover transition-transform group-hover:scale-110" alt="Kamar Mandi">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-1">Kamar Mandi</h3>
+                        <p class="text-gray-200 text-sm">Waterproofing & aesthetic</p>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" onclick="selectService('dapur')">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop" class="w-full h-64 object-cover transition-transform group-hover:scale-110" alt="Dapur">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-1">Dapur & Kitchen Set</h3>
+                        <p class="text-gray-200 text-sm">Fungsional & modern</p>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" onclick="selectService('atap')">
+                    <img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c6d8c3?w=600&h=400&fit=crop" class="w-full h-64 object-cover transition-transform group-hover:scale-110" alt="Atap">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-1">Atap & Baja Ringan</h3>
+                        <p class="text-gray-200 text-sm">Struktur kuat & tahan lama</p>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" onclick="selectService('interior')">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&h=400&fit=crop" class="w-full h-64 object-cover transition-transform group-hover:scale-110" alt="Interior">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-1">Desain Interior</h3>
+                        <p class="text-gray-200 text-sm">Estetika & konsep ruang</p>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" onclick="selectService('tambah-lantai')">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&h=400&fit=crop" class="w-full h-64 object-cover transition-transform group-hover:scale-110" alt="Tambah Lantai">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-1">Tambah Lantai</h3>
+                        <p class="text-gray-200 text-sm">Ekspansi vertikal rumah</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Partners Section -->
+    <section id="mitra" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-secondary-600 font-semibold tracking-wider uppercase text-sm">Untuk Kontraktor</span>
+                    <h2 class="font-sans font-bold text-4xl text-gray-900 mt-2 mb-6">Gabung sebagai Mitra Kontraktor</h2>
+                    <p class="text-gray-600 text-lg mb-8">Fokus pada pekerjaan lapangan, biarkan kami yang urus marketing dan customer service. Dapatkan leads berkualitas tanpa biaya marketing upfront.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="target" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Leads Berkualitas</h4>
+                                <p class="text-gray-600">Hanya menerima inquiry dari pemilik rumah yang serius dan budget clear.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="wallet" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Bayar Saat Closing</h4>
+                                <p class="text-gray-600">Tidak ada biaya bulanan. Komisi hanya dibayar ketika proyek deal.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="trending-up" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Pertumbuhan Bisnis</h4>
+                                <p class="text-gray-600">Akses ke sistem manajemen proyek dan branding profesional.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="mt-8 bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-full font-bold transition-all transform hover:scale-105">
+                        Daftar sebagai Mitra
+                    </button>
+                </div>
+                
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&h=600&fit=crop" alt="Kontraktor" class="rounded-3xl shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl max-w-xs">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="font-bold text-gray-900">4.9/5</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">"Sejak gabung RenovMatch, orderan saya naik 3x lipat. Sistemnya fair dan transparan."</p>
+                        <p class="font-semibold text-gray-900 mt-2">- Pak Hendro, Kontraktor BSD</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimoni" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-sans font-bold text-3xl md:text-4xl text-gray-900 mb-4">Cerita Sukses Klien Kami</h2>
+                <p class="text-gray-600">Ribuan rumah telah bertransformasi dengan bantuan kontraktor pilihan RenovMatch.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Awalnya ragu renovasi total karena takut overbudget. Tapi dengan sistem bidding di RenovMatch, saya bisa hemat 25% dan hasilnya melebihi ekspektasi!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full" alt="User">
+                        <div>
+                            <p class="font-bold text-gray-900">Sarah Wijaya</p>
+                            <p class="text-sm text-gray-500">Renovasi Total - Gading Serpong</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Prosesnya cepat dan transparan. Kontraktor yang datang sudah clear dengan scope pekerjaan, tidak ada tambahan biaya mendadak. Recommended!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full" alt="User">
+                        <div>
+                            <p class="font-bold text-gray-900">Ahmad Fauzi</p>
+                            <p class="text-sm text-gray-500">Renovasi Kamar Mandi - BSD</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Sebagai ibu bekerja, saya tidak punya waktu monitoring kontraktor. RenovMatch bantu pantau progress via dashboard. Sangat membantu!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full" alt="User">
+                        <div>
+                            <p class="font-bold text-gray-900">Dewi Kusuma</p>
+                            <p class="text-sm text-gray-500">Kitchen Set - Alam Sutera</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-sans font-bold text-3xl text-center text-gray-900 mb-12">Pertanyaan Umum</h2>
+            
+            <div class="space-y-4" id="faq-container">
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-gray-900">Berapa biaya menggunakan RenovMatch?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500 transition-transform"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-600">
+                        Gratis! Tidak ada biaya untuk pemilik rumah. Kami mengambil komisi dari kontraktor hanya jika proyek berhasil deal.
+                    </div>
+                </div>
+                
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-gray-900">Bagaimana sistem verifikasi kontraktor?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500 transition-transform"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-600">
+                        Setiap kontraktor melalui proses verifikasi KTP, NPWP, cek lokasi workshop, dan review portfolio sebelumnya. Kami juga monitor rating berkala.
+                    </div>
+                </div>
+                
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-gray-900">Apakah ada garansi pekerjaan?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500 transition-transform"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-600">
+                        Ya, semua proyek melalui RenovMatch mendapatkan garansi pekerjaan 3-12 bulan tergantung jenis renovasi. Kami juga holdback 5% pembayaran sampai final inspection.
+                    </div>
+                </div>
+                
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-gray-900">Berapa lama proses matching?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500 transition-transform"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-600">
+                        Biasanya dalam 24 jam Anda akan menerima 2-3 penawaran dari kontraktor yang sesuai dengan kebutuhan dan lokasi Anda.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-primary-600 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="font-sans font-bold text-4xl md:text-5xl text-white mb-6">Siap Memulai Renovasi?</h2>
+            <p class="text-xl text-primary-100 mb-8">Jangan tunda lagi. Dapatkan penawaran gratis dari kontraktor terbaik di wilayah Anda sekarang juga.</p>
+            <button onclick="scrollToForm()" class="bg-white text-primary-600 px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-all transform hover:scale-105 shadow-xl">
+                Mulai Sekarang - Gratis!
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-primary-600 to-secondary-500 rounded-lg flex items-center justify-center text-white font-bold">R</div>
+                        <span class="font-sans font-bold text-xl text-white">RenovMatch.id</span>
+                    </div>
+                    <p class="text-gray-400 mb-4 max-w-sm">Platform lead generation terpercaya untuk jasa renovasi rumah. Menghubungkan pemilik rumah dengan kontraktor terverifikasi dan berkualitas.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Layanan</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Renovasi Total</a></li>
+                        <li><a href="#" class="hover:text-white transition">Kamar Mandi</a></li>
+                        <li><a href="#" class="hover:text-white transition">Dapur</a></li>
+                        <li><a href="#" class="hover:text-white transition">Interior Design</a></li>
+                        <li><a href="#" class="hover:text-white transition">Atap & Struktur</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Perusahaan</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-white transition">Daftar Mitra</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog & Tips</a></li>
+                        <li><a href="#" class="hover:text-white transition">Karir</a></li>
+                        <li><a href="#" class="hover:text-white transition">Kontak</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm">&copy; 2026 RenovMatch.id. All rights reserved.</p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="hover:text-white transition">Kebijakan Privasi</a>
+                    <a href="#" class="hover:text-white transition">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+        <div class="bg-white rounded-2xl overflow-hidden max-w-3xl w-full aspect-video flex items-center justify-center relative" onclick="event.stopPropagation()">
+            <button onclick="document.getElementById('video-modal').classList.add('hidden')" class="absolute top-4 right-4 w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="text-center p-8">
+                <i data-lucide="play-circle" class="w-20 h-20 text-primary-600 mx-auto mb-4"></i>
+                <p class="text-gray-600">Video demo akan ditampilkan di sini</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Smooth Scroll to Form
+        function scrollToForm() {
+            document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Select Service from Cards
+        function selectService(service) {
+            scrollToForm();
+            // Auto-select in form (would need implementation based on form structure)
+            const select = document.querySelector('select[name="jenis_renovasi"]');
+            if (select) select.value = service;
+        }
+        
+        // Form Handling
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalContent = btn.innerHTML;
+            
+            // Loading state
+            btn.disabled = true;
+            btn.innerHTML = '<div class="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>';
+            
+            // Simulate API call
+            setTimeout(() => {
+                document.getElementById('leadForm').classList.add('hidden');
+                document.getElementById('successMessage').classList.remove('hidden');
+                lucide.createIcons();
+                
+                // Reset button
+                btn.disabled = false;
+                btn.innerHTML = originalContent;
+            }, 1500);
+        }
+        
+        function resetForm() {
+            document.getElementById('leadForm').reset();
+            document.getElementById('leadForm').classList.remove('hidden');
+            document.getElementById('successMessage').classList.add('hidden');
+        }
+        
+        // FAQ Toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('[data-lucide="chevron-down"]');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+        
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const observerOptions = {
+            threshold: 0.5
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const step = target / (duration / 16);
+                    let current = 0;
+                    
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            counter.textContent = target + (target === 98 ? '%' : target === 24 ? ' Jam' : '+');
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current);
+                        }
+                    }, 16);
+                    
+                    observer.unobserve(counter);
+                }
+            });
+        }, observerOptions);
+        
+        counters.forEach(counter => observer.observe(counter));
+        
+        // GSAP Animations
+        if (typeof gsap !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate elements on scroll
+            gsap.utils.toArray('.card-hover').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.6,
+                    delay: i * 0.1
+                });
+            });
+        }
+    </script>
+</body>
+</html>
